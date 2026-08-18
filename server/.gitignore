@@ -1,0 +1,25 @@
+# Server-specific Git Ignore Config
+node_modules/
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+!.env.example
+
+# Media Uploads (Keep folder tracked via .gitkeep)
+uploads/*
+!uploads/.gitkeep
+
+# Logs, Coverage and Temporary Files
+logs/
+*.log
+coverage/
+tmp/
+temp/
+
+# System & Editor configs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

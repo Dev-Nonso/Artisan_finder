@@ -1,0 +1,55 @@
+# ==========================================
+# Artisan Finder - Root Git Ignore Config
+# Prevents sensitive environment variables,
+# secrets, dependencies, uploads, logs, and
+# build outputs from being pushed to GitHub.
+# ==========================================
+
+# 1. Dependency Directories
+node_modules/
+**/node_modules/
+
+# 2. Environment Variables & Secrets (CRITICAL SECURITY)
+.env
+.env.*
+*.env
+!.env.example
+!client/.env.example
+!server/.env.example
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+
+# 3. Production Build & Output Directories
+dist/
+build/
+out/
+.cache/
+.qodo/
+.gemini/
+.idea/
+.vscode/
+
+# 4. Uploaded Assets & Media Files
+server/uploads/*
+!server/uploads/.gitkeep
+
+# 5. Logs & Debug Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+tmp/
+temp/
+*.tmp
+
+# 6. Database & Cache
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
