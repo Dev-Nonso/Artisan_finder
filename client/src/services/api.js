@@ -13,7 +13,7 @@
 import axios from 'axios';
 
 const API = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'https://artisan-finder-server.onrender.com/api',
   withCredentials: true, // Crucial: Transmits httpOnly JWT cookies automatically
   headers: {
     'Content-Type': 'application/json',

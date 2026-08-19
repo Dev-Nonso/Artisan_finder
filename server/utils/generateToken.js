@@ -34,11 +34,13 @@ const generateTokenAndSetCookie = (res, userId, role) => {
   // Cookie expiration duration: 30 days in milliseconds
   const maxAge = 30 * 24 * 60 * 60 * 1000;
 
+  const isProduction = process.env.NODE_ENV === 'production';
+
   // Set httpOnly cookie on HTTP response header
   res.cookie('jwt', token, {
     httpOnly: true, // Prevents XSS attack access
-    secure: process.env.NODE_ENV === 'production', // Use HTTPS only in production
-    sameSite: 'lax', // CSRF protection
+    secure: isProduction, // Use HTTPS only in production
+    sameSite: isProduction ? 'none' : 'lax', // 'none' required for cross-domain cookies in production
     maxAge: maxAge,
   });
 

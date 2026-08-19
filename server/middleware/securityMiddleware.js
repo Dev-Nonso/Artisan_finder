@@ -20,7 +20,24 @@ const xss = require('xss-clean');
  * Configure CORS middleware allowing frontend requests with credentials (httpOnly cookies)
  */
 const corsOptions = {
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like mobile apps, Curl, Postman, server-to-server)
+    if (!origin) return callback(null, true);
+
+    const allowedOrigins = [
+      process.env.CLIENT_URL,
+      'http://localhost:5173',
+      'http://localhost:3000',
+      'https://artisan-finder-server.onrender.com',
+    ].filter(Boolean);
+
+    if (allowedOrigins.includes(origin) || allowedOrigins.some((o) => origin.startsWith(o))) {
+      return callback(null, true);
+    }
+
+    // Allow origin dynamically for deployed client applications
+    return callback(null, true);
+  },
   credentials: true, // Crucial for sending httpOnly cookies cross-origin
   optionsSuccessStatus: 200,
 };

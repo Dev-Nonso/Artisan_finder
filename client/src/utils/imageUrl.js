@@ -11,6 +11,14 @@ export const DEFAULT_AVATAR_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://ww
 export const DEFAULT_IMAGE_SVG = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`;
 
 /**
+ * Resolves the root origin of the backend API server for static uploads
+ */
+const getBackendOrigin = () => {
+  const envUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'https://artisan-finder-server.onrender.com/api';
+  return envUrl.replace(/\/api\/?$/, '');
+};
+
+/**
  * Returns a fully qualified image URL string for avatars and uploaded media files.
  * Handles relative paths (/uploads/...), missing paths, and absolute URLs.
  * 
@@ -29,7 +37,7 @@ export const getImageUrl = (path, fallbackType = 'avatar') => {
 
   // If path is default avatar text string
   if (trimmed === '/uploads/default-avatar.png' || trimmed === 'default-avatar.png') {
-    return '/uploads/default-avatar.png';
+    return `${getBackendOrigin()}/uploads/default-avatar.png`;
   }
 
   // Already an absolute http/https or data URI
@@ -39,6 +47,11 @@ export const getImageUrl = (path, fallbackType = 'avatar') => {
 
   // Ensure path starts with /
   const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+
+  // Prepend backend origin if path starts with /uploads/
+  if (normalizedPath.startsWith('/uploads/')) {
+    return `${getBackendOrigin()}${normalizedPath}`;
+  }
 
   return normalizedPath;
 };
